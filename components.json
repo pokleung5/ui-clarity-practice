@@ -1,0 +1,17 @@
+{
+  "$schema": "https://zardui.com/schema.json",
+  "style": "css",
+  "appConfigFile": "src/app/app.config.ts",
+  "packageManager": "pnpm",
+  "tailwind": {
+    "css": "src/styles.css",
+    "baseColor": "neutral"
+  },
+  "baseUrl": ".",
+  "aliases": {
+    "components": "@portal/ui-atoms",
+    "utils": "@portal/util",
+    "core": "@portal/ui-foundation",
+    "services": "@portal/core"
+  }
+}

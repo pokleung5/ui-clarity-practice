@@ -1,0 +1,38 @@
+<form id="calendar" class="settings-card surface" [formGroup]="form">
+  <div class="section-heading">
+    <p>{{ 'settings.calendar.eyebrow' | t }}</p>
+    <h2>{{ 'settings.calendar.title' | t }}</h2>
+    <span>{{ 'settings.calendar.description' | t }}</span>
+  </div>
+
+  <div class="fields">
+    <label>
+      {{ 'settings.calendar.startTime' | t }}
+      <z-select
+        [zAriaLabel]="'settings.calendar.startTime' | t"
+        formControlName="startTime"
+        (zSelectionChange)="save()"
+      >
+        @for (option of startTimeOptions(); track option.value) {
+          <z-select-item [zValue]="option.value">{{ option.label }}</z-select-item>
+        }
+      </z-select>
+    </label>
+    <label>
+      {{ 'settings.calendar.endTime' | t }}
+      <z-select
+        [zAriaLabel]="'settings.calendar.endTime' | t"
+        formControlName="endTime"
+        (zSelectionChange)="save()"
+      >
+        @for (option of endTimeOptions(); track option.value) {
+          <z-select-item [zValue]="option.value">{{ option.label }}</z-select-item>
+        }
+      </z-select>
+    </label>
+  </div>
+
+  @if (invalidRange()) {
+    <p class="range-error" role="alert">{{ 'settings.calendar.invalidRange' | t }}</p>
+  }
+</form>

@@ -1,0 +1,7 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "portal-core",
+  "projectType": "library",
+  "sourceRoot": "libs/core",
+  "tags": ["scope:shared", "layer:core"]
+}

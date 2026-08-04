@@ -1,0 +1,50 @@
+:host,
+z-card {
+  display: block;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 0;
+}
+h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+.card-content {
+  padding: 8px 20px 18px;
+}
+.task-list {
+  display: grid;
+}
+article {
+  display: grid;
+  grid-template-columns: 24px 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+article:last-child {
+  border-bottom: 0;
+}
+b,
+time {
+  display: block;
+}
+b {
+  font-size: 12px;
+}
+time {
+  margin-top: 4px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.done {
+  opacity: 0.55;
+}
+.done b {
+  text-decoration: line-through;
+}

@@ -1,0 +1,10 @@
+.form-surface {
+  width: min(760px, 100%);
+  padding: 28px;
+}
+
+@media (max-width: 600px) {
+  .form-surface {
+    padding: 20px;
+  }
+}

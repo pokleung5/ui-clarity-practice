@@ -1,0 +1,98 @@
+<main class="page">
+  <app-page-header
+    [eyebrow]="'appointments.eyebrow' | t"
+    [title]="'appointments.title' | t"
+    [description]="'appointments.description' | t"
+    ><button z-button (click)="open()">{{ 'appointments.new' | t }}</button></app-page-header
+  >
+  @if (store.loading() || patients.loading()) {
+    <app-loading-state />
+  } @else {
+    <div class="view">
+      <div class="segment">
+        <button
+          z-button
+          zType="ghost"
+          [class]="view() === 'upcoming' ? 'active' : ''"
+          zSize="sm"
+          (click)="view.set('upcoming')"
+        >
+          {{ 'appointments.upcoming' | t }}</button
+        ><button
+          z-button
+          zType="ghost"
+          [class]="view() === 'completed' ? 'active' : ''"
+          zSize="sm"
+          (click)="view.set('completed')"
+        >
+          {{ 'appointments.completed' | t }}</button
+        ><button
+          z-button
+          zType="ghost"
+          [class]="view() === 'all' ? 'active' : ''"
+          zSize="sm"
+          (click)="view.set('all')"
+        >
+          {{ 'appointments.all' | t }}
+        </button>
+      </div>
+      <div class="view-controls">
+        <z-select
+          [zAriaLabel]="'appointments.locationFilter' | t"
+          [ngModel]="locationFilter()"
+          (ngModelChange)="locationFilter.set($event)"
+        >
+          <z-select-item zValue="">{{ 'appointments.allLocations' | t }}</z-select-item>
+          <z-select-item zValue="Virtual">{{ 'appointments.dialog.virtual' | t }}</z-select-item>
+          <z-select-item zValue="Office 1">{{ 'appointments.dialog.officeOne' | t }}</z-select-item>
+        </z-select>
+        <span>{{ 'appointments.count' | t: { count: visible().length } }}</span>
+      </div>
+    </div>
+    <section class="surface list">
+      @for (a of visible(); track a.id) {
+        @let context = contextFor(a);
+        <article>
+          <time
+            ><b>{{ a.startsAt | date: 'd' }}</b
+            ><span>{{ a.startsAt | date: 'MMM' }}</span></time
+          ><span class="avatar">{{ a.patientInitials }}</span>
+          <div class="patient">
+            <b>{{ a.patientName }}</b
+            ><small
+              >{{ a.type }} · {{ 'appointments.minutes' | t: { count: a.durationMinutes } }} ·
+              {{ a.location }}</small
+            >
+          </div>
+          <div class="context" [class.intake]="context.type === 'intake'">
+            <span>{{ context.labelKey | t }}</span>
+            <p>{{ context.text }}</p>
+          </div>
+          <div class="when">
+            <b>{{ a.startsAt | date: 'EEE, MMM d' }}</b
+            ><small>{{ a.startsAt | date: 'shortTime' }}</small>
+          </div>
+          <div class="row-actions">
+            <z-badge [zType]="a.status === 'Confirmed' ? 'default' : 'secondary'">{{
+              a.status
+            }}</z-badge>
+            @if (canModify(a)) {
+              <button z-button zType="outline" zSize="sm" (click)="open(a)">
+                {{ 'appointments.modify' | t }}
+              </button>
+            }
+          </div>
+        </article>
+      } @empty {
+        <div class="empty">{{ 'appointments.empty' | t }}</div>
+      }
+    </section>
+  }
+</main>
+@if (editorOpen()) {
+  <app-appointment-editor-dialog
+    [appointment]="editing()"
+    (closed)="closeEditor()"
+    (saved)="saveAppointment($event)"
+  />
+}

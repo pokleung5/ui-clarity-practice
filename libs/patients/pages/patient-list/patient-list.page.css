@@ -1,0 +1,41 @@
+.table {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+table {
+  width: 100%;
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: inherit;
+  text-decoration: none;
+}
+.person b,
+.person small,
+.contact b,
+.contact small {
+  display: block;
+}
+.person b,
+.contact b {
+  font-size: 12px;
+}
+.person small,
+.contact small {
+  margin-top: 3px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.tags {
+  display: flex;
+  gap: 5px;
+}
+@media (max-width: 760px) {
+  .contact,
+  .tags {
+    display: none;
+  }
+}

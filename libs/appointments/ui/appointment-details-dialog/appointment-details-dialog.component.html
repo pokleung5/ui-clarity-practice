@@ -1,0 +1,56 @@
+<app-editor-dialog
+  [eyebrow]="'appointments.dialog.eyebrow' | t"
+  [title]="'appointments.details.title' | t"
+  [description]="appointment().patientName"
+  (closed)="closed.emit()"
+>
+  <div class="details">
+    <div class="patient-row">
+      <div>
+        <span>{{ 'appointments.dialog.patient' | t }}</span>
+        <strong>{{ appointment().patientName }}</strong>
+      </div>
+      <a z-button zType="outline" zSize="sm" [routerLink]="['/patients', appointment().patientId]">
+        {{ 'appointments.details.viewPatient' | t }}
+      </a>
+    </div>
+    <dl>
+      <div>
+        <dt>{{ 'appointments.dialog.dateTime' | t }}</dt>
+        <dd>{{ appointment().startsAt | date: 'EEEE, MMM d, y · h:mm a' }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'appointments.dialog.duration' | t }}</dt>
+        <dd>{{ 'appointments.dialog.minutes' | t: { count: appointment().durationMinutes } }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'appointments.dialog.sessionType' | t }}</dt>
+        <dd>{{ appointment().type }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'appointments.dialog.location' | t }}</dt>
+        <dd>{{ appointment().location }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'appointments.dialog.status' | t }}</dt>
+        <dd>
+          <z-badge zType="secondary">{{ appointment().status }}</z-badge>
+        </dd>
+      </div>
+    </dl>
+    @if (appointment().note) {
+      <div class="note">
+        <span>{{ 'appointments.dialog.note' | t }}</span>
+        <p>{{ appointment().note }}</p>
+      </div>
+    }
+  </div>
+  <div editorDialogActions>
+    <button z-button zType="ghost" (click)="closed.emit()">{{ 'common.close' | t }}</button>
+    @if (editable()) {
+      <button z-button (click)="modifyRequested.emit()">
+        {{ 'appointments.details.edit' | t }}
+      </button>
+    }
+  </div>
+</app-editor-dialog>

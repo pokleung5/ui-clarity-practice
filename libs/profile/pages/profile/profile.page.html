@@ -1,0 +1,64 @@
+<main class="page">
+  <app-page-header
+    [eyebrow]="'profile.eyebrow' | t"
+    [title]="'profile.title' | t"
+    [description]="'profile.description' | t"
+  />
+  @if (store.loading()) {
+    <app-loading-state />
+  } @else if (store.profile(); as p) {
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <section class="hero surface">
+        <span>{{ 'nav.clinicianInitials' | t }}</span>
+        <div>
+          <h2>{{ p.name }}</h2>
+          <p>{{ p.credentials }} · {{ p.email }}</p>
+        </div>
+        <button z-button type="submit" [zDisabled]="form.invalid">
+          {{ 'profile.saveChanges' | t }}
+        </button>
+      </section>
+      <div class="grid">
+        <z-card
+          ><div class="card-head">
+            <h2>{{ 'profile.professionalDetails' | t }}</h2>
+            <p>{{ 'profile.publicInformation' | t }}</p>
+          </div>
+          <div class="fields">
+            <label>{{ 'profile.name' | t }}<input z-input formControlName="name" /></label
+            ><label
+              >{{ 'profile.credentials' | t }}<input z-input formControlName="credentials" /></label
+            ><label
+              >{{ 'profile.email' | t
+              }}<input z-input type="email" formControlName="email" /></label
+            ><label>{{ 'profile.phone' | t }}<input z-input formControlName="phone" /></label
+            ><label class="wide"
+              >{{ 'profile.bio' | t
+              }}<textarea z-textarea rows="5" formControlName="bio"></textarea></label
+            ><label class="wide"
+              >{{ 'profile.specialties' | t }}<input z-input formControlName="specialties"
+            /></label></div></z-card
+        ><z-card
+          ><div class="card-head">
+            <h2>{{ 'profile.preferences' | t }}</h2>
+            <p>{{ 'profile.appointmentDefaults' | t }}</p>
+          </div>
+          <div class="fields single">
+            <label
+              >{{ 'profile.sessionLength' | t
+              }}<input z-input type="number" formControlName="sessionLength" /></label
+            ><label
+              >{{ 'profile.officeLocation' | t
+              }}<input z-input formControlName="officeLocation" /></label
+            ><z-switch formControlName="virtualCare">{{ 'profile.virtualCare' | t }}</z-switch>
+            <div class="future">
+              <p>{{ 'profile.authReady' | t }}</p>
+              <b>{{ 'profile.accountSecurity' | t }}</b
+              ><span>{{ 'profile.authDescription' | t }}</span>
+            </div>
+          </div></z-card
+        >
+      </div>
+    </form>
+  }
+</main>

@@ -1,0 +1,44 @@
+<main class="page">
+  @if (store.loading()) {
+    <app-loading-state />
+  } @else if (patient(); as p) {
+    <a class="back" routerLink="/patients">{{ 'patients.profile.back' | t }}</a>
+    <app-patient-profile-header
+      [patient]="p"
+      (assignTaskRequested)="assignTask()"
+      (editRequested)="edit()"
+    />
+    <section class="grid">
+      <app-patient-care-summary-card [summary]="p.careSummary" (editRequested)="editSummary()" />
+      <app-patient-contact-card [patient]="p" />
+      <app-patient-tags-card
+        class="full-width"
+        [tags]="p.tags"
+        (addRequested)="addTag()"
+        (removeRequested)="store.removeTag(p.id, $event)"
+      />
+      <app-patient-task-card
+        class="full-width"
+        [tasks]="assignedTasks()"
+        (assignRequested)="assignTask()"
+        (removeRequested)="taskStore.remove($event)"
+        (toggleRequested)="taskStore.toggle($event)"
+      />
+      <app-patient-notes-card class="full-width" [notes]="p.notes" (addRequested)="addNote()" />
+    </section>
+  } @else {
+    <section class="surface empty">
+      {{ 'patients.profile.notFound' | t }}
+      <a routerLink="/patients">{{ 'patients.profile.return' | t }}</a>
+    </section>
+  }
+</main>
+@if (taskEditorOpen()) {
+  <app-task-dialog
+    [assignees]="assignees()"
+    [defaultPatientId]="id()"
+    [nextAppointmentStartsAt]="nextAppointmentStartsAt()"
+    (closed)="taskEditorOpen.set(false)"
+    (saved)="saveTask($event)"
+  />
+}

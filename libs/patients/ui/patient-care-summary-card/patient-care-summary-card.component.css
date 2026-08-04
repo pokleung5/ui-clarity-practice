@@ -1,0 +1,23 @@
+:host,
+z-card {
+  display: block;
+  height: 100%;
+}
+.card-head {
+  padding: 18px 20px 0;
+}
+h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+.card-content {
+  padding: 14px 20px 18px;
+}
+p {
+  color: var(--muted-foreground);
+  line-height: 1.65;
+}
+.card-actions {
+  padding: 0 12px 10px;
+}

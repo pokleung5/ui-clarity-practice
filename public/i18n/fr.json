@@ -1,0 +1,73 @@
+{
+  "nav": {
+    "workspace": "ESPACE DE TRAVAIL",
+    "practice": "CABINET",
+    "dashboard": "Tableau de bord",
+    "patients": "Patients",
+    "appointments": "Rendez-vous",
+    "calendar": "Calendrier",
+    "tasks": "Tâches",
+    "messages": "Messages",
+    "resources": "Ressources",
+    "reports": "Rapports",
+    "settings": "Paramètres",
+    "viewProfile": "Voir le profil",
+    "closeMenu": "Fermer le menu",
+    "openMenu": "Ouvrir le menu"
+  },
+  "settings": {
+    "eyebrow": "PRÉFÉRENCES",
+    "title": "Paramètres",
+    "description": "Gérez le fonctionnement de Clarity pour votre cabinet.",
+    "sections": "Sections des paramètres",
+    "save": "Enregistrer",
+    "autoSave": "Les modifications sont enregistrées automatiquement",
+    "appearance": {
+      "tab": "Apparence",
+      "eyebrow": "INTERFACE",
+      "title": "Apparence",
+      "description": "Choisissez l’apparence de Clarity sur cet appareil.",
+      "theme": "Thème",
+      "dark": "Sombre",
+      "light": "Clair",
+      "system": "Utiliser le réglage du système",
+      "zoom": "Zoom de l’interface",
+      "zoomDescription": "Agrandissez l’interface sans modifier la typographie accessible de base.",
+      "zoomDefault": "Par défaut",
+      "zoomComfortable": "Confortable",
+      "zoomLarge": "Grand",
+      "saved": "Les paramètres d’apparence sont enregistrés."
+    },
+    "language": {
+      "tab": "Langue",
+      "eyebrow": "RÉGION ET LANGUE",
+      "title": "Langue",
+      "description": "Choisissez la langue utilisée dans Clarity.",
+      "language": "Langue d’affichage",
+      "english": "Anglais",
+      "french": "Français",
+      "saved": "Les paramètres de langue sont enregistrés."
+    },
+    "calendar": {
+      "tab": "Calendrier",
+      "eyebrow": "AFFICHAGE DE L’HORAIRE",
+      "title": "Heures du calendrier",
+      "description": "Choisissez les heures affichées dans le calendrier hebdomadaire.",
+      "startTime": "Heure de début",
+      "endTime": "Heure de fin",
+      "invalidRange": "L’heure de fin doit être postérieure à l’heure de début.",
+      "saved": "Les paramètres du calendrier sont enregistrés."
+    },
+    "empty": {
+      "title": "Aucun paramètre disponible",
+      "description": "Les paramètres apparaîtront lorsque leurs fonctionnalités seront activées."
+    }
+  },
+  "calendar": {
+    "today": "Aujourd’hui",
+    "jumpToDate": "Aller à la date",
+    "settings": {
+      "button": "Paramètres du calendrier"
+    }
+  }
+}

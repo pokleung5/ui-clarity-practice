@@ -1,0 +1,20 @@
+<form id="language" class="settings-card surface" [formGroup]="form">
+  <div class="section-heading">
+    <p>{{ 'settings.language.eyebrow' | t }}</p>
+    <h2>{{ 'settings.language.title' | t }}</h2>
+    <span>{{ 'settings.language.description' | t }}</span>
+  </div>
+
+  <div class="choice-grid" role="radiogroup" [attr.aria-label]="'settings.language.language' | t">
+    <label class="choice-card language-choice">
+      <input type="radio" value="en" formControlName="locale" (change)="setLocale('en')" />
+      <span aria-hidden="true">EN</span>
+      <b>{{ 'settings.language.english' | t }}</b>
+    </label>
+    <label class="choice-card language-choice">
+      <input type="radio" value="fr" formControlName="locale" (change)="setLocale('fr')" />
+      <span aria-hidden="true">FR</span>
+      <b>{{ 'settings.language.french' | t }}</b>
+    </label>
+  </div>
+</form>

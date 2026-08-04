@@ -1,0 +1,7 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "dashboard-feature",
+  "projectType": "library",
+  "sourceRoot": "libs/dashboard",
+  "tags": ["scope:dashboard", "layer:feature"]
+}

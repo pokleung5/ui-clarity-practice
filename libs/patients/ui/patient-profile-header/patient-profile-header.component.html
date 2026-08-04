@@ -1,0 +1,21 @@
+<header>
+  <div class="identity">
+    <span class="avatar">{{ patient().initials }}</span>
+    <div>
+      <p class="eyebrow">{{ 'patients.profile.eyebrow' | t }}</p>
+      <h1>{{ patient().name }}</h1>
+      <span
+        >{{ 'patients.profile.years' | t: { age: patient().age } }} · {{ patient().pronouns }} ·
+        {{ patient().status }}</span
+      >
+    </div>
+  </div>
+  <div class="actions">
+    <button z-button (click)="assignTaskRequested.emit()">
+      {{ 'patients.profile.assignTask' | t }}
+    </button>
+    <button z-button zType="outline" (click)="editRequested.emit()">
+      {{ 'patients.profile.editProfile' | t }}
+    </button>
+  </div>
+</header>

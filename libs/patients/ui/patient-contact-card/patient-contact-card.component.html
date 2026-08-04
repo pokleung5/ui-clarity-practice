@@ -1,0 +1,15 @@
+<z-card>
+  <div class="card-head">
+    <h2>{{ 'patients.profile.contact' | t }}</h2>
+  </div>
+  <div class="card-content">
+    <dl>
+      <dt>{{ 'patients.profile.email' | t }}</dt>
+      <dd>{{ patient().email }}</dd>
+      <dt>{{ 'patients.profile.phone' | t }}</dt>
+      <dd>{{ patient().phone }}</dd>
+      <dt>{{ 'patients.profile.lastSession' | t }}</dt>
+      <dd>{{ patient().lastSession }}</dd>
+    </dl>
+  </div>
+</z-card>

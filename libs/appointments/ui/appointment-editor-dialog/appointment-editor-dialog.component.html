@@ -1,0 +1,74 @@
+<app-editor-dialog
+  [eyebrow]="'appointments.dialog.eyebrow' | t"
+  [title]="(appointment() ? 'appointments.dialog.modify' : 'appointments.dialog.new') | t"
+  [description]="'appointments.description' | t"
+  (closed)="closed.emit()"
+>
+  <form class="form" [formGroup]="form">
+    <label>
+      {{ 'appointments.dialog.patient' | t }}
+      <z-select [zAriaLabel]="'appointments.dialog.patient' | t" formControlName="patientId">
+        @for (patient of patients.patients(); track patient.id) {
+          <z-select-item [zValue]="patient.id">{{ patient.name }}</z-select-item>
+        }
+      </z-select>
+    </label>
+    <label>
+      {{ 'appointments.dialog.dateTime' | t }}
+      <input z-input type="datetime-local" formControlName="startsAt" />
+    </label>
+    <label>
+      {{ 'appointments.dialog.sessionType' | t }}
+      <z-select [zAriaLabel]="'appointments.dialog.sessionType' | t" formControlName="type">
+        <z-select-item zValue="Individual therapy">{{
+          'appointments.dialog.individual' | t
+        }}</z-select-item>
+        <z-select-item zValue="Intake session">{{
+          'appointments.dialog.intake' | t
+        }}</z-select-item>
+        <z-select-item zValue="Check-in">{{ 'appointments.dialog.checkIn' | t }}</z-select-item>
+      </z-select>
+    </label>
+    <label>
+      {{ 'appointments.dialog.duration' | t }}
+      <z-select [zAriaLabel]="'appointments.dialog.duration' | t" formControlName="durationMinutes">
+        @for (minutes of ['30', '50', '60']; track minutes) {
+          <z-select-item [zValue]="minutes">{{
+            'appointments.dialog.minutes' | t: { count: minutes }
+          }}</z-select-item>
+        }
+      </z-select>
+    </label>
+    <label>
+      {{ 'appointments.dialog.location' | t }}
+      <z-select [zAriaLabel]="'appointments.dialog.location' | t" formControlName="location">
+        <z-select-item zValue="Virtual">{{ 'appointments.dialog.virtual' | t }}</z-select-item>
+        <z-select-item zValue="Office 1">{{ 'appointments.dialog.officeOne' | t }}</z-select-item>
+      </z-select>
+    </label>
+    <label>
+      {{ 'appointments.dialog.status' | t }}
+      <z-select [zAriaLabel]="'appointments.dialog.status' | t" formControlName="status">
+        <z-select-item zValue="Confirmed">{{ 'appointments.dialog.confirmed' | t }}</z-select-item>
+        <z-select-item zValue="Pending">{{ 'appointments.dialog.pending' | t }}</z-select-item>
+        <z-select-item zValue="Completed">{{ 'appointments.dialog.completed' | t }}</z-select-item>
+        <z-select-item zValue="Cancelled">{{ 'appointments.dialog.cancelled' | t }}</z-select-item>
+      </z-select>
+    </label>
+    <label>
+      {{ 'appointments.dialog.note' | t }}
+      <textarea
+        z-textarea
+        rows="4"
+        formControlName="note"
+        [placeholder]="'appointments.dialog.notePlaceholder' | t"
+      ></textarea>
+    </label>
+  </form>
+  <div editorDialogActions>
+    <button z-button zType="ghost" (click)="closed.emit()">{{ 'common.cancel' | t }}</button>
+    <button z-button [zDisabled]="form.invalid" (click)="save()">
+      {{ 'appointments.dialog.save' | t }}
+    </button>
+  </div>
+</app-editor-dialog>

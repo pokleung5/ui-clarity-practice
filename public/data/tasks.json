@@ -1,0 +1,38 @@
+[
+  {
+    "id": "task-1",
+    "patientId": "olivia-martin",
+    "patientName": "Olivia Martin",
+    "title": "Send sleep routine worksheet",
+    "due": "2026-08-03T12:00:00.000Z",
+    "completed": false,
+    "priority": "Important"
+  },
+  {
+    "id": "task-2",
+    "patientId": "james-wilson",
+    "patientName": "James Wilson",
+    "title": "Check in after project review",
+    "due": "2026-08-04T12:00:00.000Z",
+    "completed": false,
+    "priority": "Routine"
+  },
+  {
+    "id": "task-3",
+    "patientId": "maya-chen",
+    "patientName": "Maya Chen",
+    "title": "Review updated pacing plan",
+    "due": "2026-08-05T12:00:00.000Z",
+    "completed": false,
+    "priority": "Routine"
+  },
+  {
+    "id": "task-4",
+    "patientId": "sofia-patel",
+    "patientName": "Sofia Patel",
+    "title": "Share communication script",
+    "due": "2026-08-02T12:00:00.000Z",
+    "completed": true,
+    "priority": "Routine"
+  }
+]

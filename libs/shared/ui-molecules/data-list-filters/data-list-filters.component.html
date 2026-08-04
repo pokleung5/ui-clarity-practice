@@ -1,0 +1,38 @@
+<section class="filters surface" [attr.aria-label]="'list.filtersLabel' | t">
+  <div class="search">
+    <span aria-hidden="true">⌕</span>
+    <input
+      z-input
+      [attr.aria-label]="queryLabel()"
+      [ngModel]="query()"
+      (ngModelChange)="queryChange.emit($event)"
+      [placeholder]="queryPlaceholder()"
+    />
+  </div>
+
+  <div class="selects">
+    @for (filter of filters(); track filter.key) {
+      <z-select
+        [zAriaLabel]="filter.label"
+        [ngModel]="valueFor(filter.key)"
+        (ngModelChange)="filterChange.emit({ key: filter.key, value: $event })"
+      >
+        <z-select-item zValue="">{{ filter.allLabel }}</z-select-item>
+        @for (option of filter.options; track option.value) {
+          <z-select-item [zValue]="option.value">{{ option.label }}</z-select-item>
+        }
+      </z-select>
+    }
+  </div>
+
+  <div class="meta">
+    <span>{{
+      'list.showingCount' | t: { visible: visibleCount(), total: totalCount(), label: itemLabel() }
+    }}</span>
+    @if (hasFilters()) {
+      <button z-button zType="ghost" zSize="sm" (click)="resetRequested.emit()">
+        {{ 'list.reset' | t }}
+      </button>
+    }
+  </div>
+</section>

@@ -1,0 +1,12 @@
+<div class="date-picker">
+  <label [for]="inputId()">{{ label() }}</label>
+  <input
+    z-input
+    [id]="inputId()"
+    type="date"
+    [value]="value()"
+    [attr.min]="min() ?? null"
+    [attr.max]="max() ?? null"
+    (change)="changeValue($event)"
+  />
+</div>

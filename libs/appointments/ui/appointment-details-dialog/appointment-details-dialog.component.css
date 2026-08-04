@@ -1,0 +1,65 @@
+.details {
+  display: grid;
+  gap: 20px;
+}
+
+.patient-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.patient-row span,
+dt,
+.note span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.patient-row strong {
+  font-size: 16px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--muted);
+}
+
+dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.note {
+  padding: 16px;
+  border-left: 3px solid var(--primary);
+  border-radius: 8px;
+  background: var(--muted);
+}
+
+.note p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+[editorDialogActions] {
+  display: contents;
+}
+
+@media (max-width: 520px) {
+  dl {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,113 @@
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.metrics z-card {
+  padding: 20px;
+}
+.metrics span,
+.metrics b,
+.metrics a {
+  display: block;
+}
+.metrics span {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.metrics b {
+  margin: 8px 0;
+  font: 600 34px var(--font-display);
+}
+.metrics a,
+header a {
+  color: var(--primary);
+  font-size: 12px;
+  text-decoration: none;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 18px;
+}
+.grid > section {
+  padding: 22px;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+header p {
+  margin: 0 0 5px;
+}
+h2 {
+  margin: 0;
+  font: 600 19px var(--font-display);
+}
+.schedule article {
+  display: grid;
+  grid-template-columns: 72px 40px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+.schedule time b,
+.schedule time span,
+.schedule article div b,
+.schedule article div small {
+  display: block;
+}
+.schedule time b,
+.schedule article div b {
+  font-size: 12px;
+}
+.schedule time span,
+.schedule article div small {
+  margin-top: 4px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.schedule article > span:last-child {
+  padding: 4px 7px;
+  border-radius: 999px;
+  color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 12%, transparent);
+  font-size: 12px;
+}
+.actions article {
+  display: flex;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+.actions article > span {
+  color: var(--primary);
+}
+.actions b,
+.actions small {
+  display: block;
+}
+.actions b {
+  font-size: 12px;
+}
+.actions small {
+  margin-top: 4px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .metrics,
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .schedule article {
+    grid-template-columns: 60px 34px 1fr;
+  }
+  .schedule article > span:last-child {
+    display: none;
+  }
+}

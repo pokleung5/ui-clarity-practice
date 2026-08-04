@@ -1,0 +1,7 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "patients-feature",
+  "projectType": "library",
+  "sourceRoot": "libs/patients",
+  "tags": ["scope:patients", "layer:feature"]
+}

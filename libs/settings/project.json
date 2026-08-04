@@ -1,0 +1,7 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "settings-feature",
+  "projectType": "library",
+  "sourceRoot": "libs/settings",
+  "tags": ["scope:settings", "layer:feature"]
+}

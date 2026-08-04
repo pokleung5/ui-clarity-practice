@@ -1,0 +1,68 @@
+[
+  {
+    "id": "appointment-1",
+    "patientId": "james-wilson",
+    "patientName": "James Wilson",
+    "patientInitials": "JW",
+    "startsAt": "2026-08-03T13:00:00.000Z",
+    "durationMinutes": 50,
+    "type": "Individual therapy",
+    "location": "Virtual",
+    "status": "Confirmed"
+  },
+  {
+    "id": "appointment-2",
+    "patientId": "olivia-martin",
+    "patientName": "Olivia Martin",
+    "patientInitials": "OM",
+    "startsAt": "2026-08-03T14:30:00.000Z",
+    "durationMinutes": 50,
+    "type": "Individual therapy",
+    "location": "Office 1",
+    "status": "Confirmed"
+  },
+  {
+    "id": "appointment-3",
+    "patientId": "maya-chen",
+    "patientName": "Maya Chen",
+    "patientInitials": "MC",
+    "startsAt": "2026-08-03T17:00:00.000Z",
+    "durationMinutes": 30,
+    "type": "Check-in",
+    "location": "Virtual",
+    "status": "Pending"
+  },
+  {
+    "id": "appointment-4",
+    "patientId": "sofia-patel",
+    "patientName": "Sofia Patel",
+    "patientInitials": "SP",
+    "startsAt": "2026-08-04T19:30:00.000Z",
+    "durationMinutes": 50,
+    "type": "Individual therapy",
+    "location": "Office 1",
+    "status": "Confirmed"
+  },
+  {
+    "id": "appointment-5",
+    "patientId": "olivia-martin",
+    "patientName": "Olivia Martin",
+    "patientInitials": "OM",
+    "startsAt": "2026-07-29T14:30:00.000Z",
+    "durationMinutes": 50,
+    "type": "Individual therapy",
+    "location": "Virtual",
+    "status": "Completed"
+  },
+  {
+    "id": "appointment-6",
+    "patientId": "noah-thompson",
+    "patientName": "Noah Thompson",
+    "patientInitials": "NT",
+    "startsAt": "2026-08-05T15:00:00.000Z",
+    "durationMinutes": 60,
+    "type": "Intake session",
+    "location": "Office 1",
+    "status": "Confirmed"
+  }
+]

@@ -1,0 +1,187 @@
+.view {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.view-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.view-controls z-select {
+  width: 170px;
+}
+.view-controls > span {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.segment {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--muted);
+}
+.segment button.active {
+  color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 14%, var(--background));
+  box-shadow:
+    0 1px 2px oklch(0.2 0.02 160 / 8%),
+    inset 0 0 0 1px color-mix(in oklab, var(--primary) 42%, transparent);
+}
+.list {
+  overflow: hidden;
+  container-type: inline-size;
+}
+.list article {
+  display: grid;
+  grid-template-columns: 46px 40px minmax(150px, 210px) minmax(260px, 1fr) 125px 176px;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.context {
+  min-width: 0;
+  padding-left: 14px;
+  border-left: 1px solid var(--border);
+}
+.context span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.context.intake span {
+  color: var(--primary);
+}
+.context p {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--foreground);
+  font-size: 12px;
+  line-height: 1.45;
+  height: 2.9em;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.row-actions z-badge {
+  display: inline-flex;
+  flex: 0 0 82px;
+  justify-content: center;
+  width: 82px;
+  height: 22px;
+  padding: 0 6px;
+  font-size: 11px;
+  line-height: 1;
+}
+.row-actions button {
+  min-width: 76px;
+}
+.list article:last-child {
+  border: 0;
+}
+time {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 46px;
+  border-radius: 11px;
+  background: var(--surface-soft);
+}
+time b {
+  font: 600 17px var(--font-display);
+}
+time span {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.patient b,
+.patient small,
+.when b,
+.when small {
+  display: block;
+}
+.patient {
+  min-width: 0;
+}
+.patient b,
+.patient small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.patient b,
+.when b {
+  font-size: 12px;
+}
+.patient small,
+.when small {
+  margin-top: 4px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+@container (max-width: 920px) {
+  .list article {
+    grid-template-columns: 46px 40px minmax(150px, 210px) 125px 176px;
+  }
+  .context {
+    grid-column: 3 / -1;
+    grid-row: 2;
+    padding: 10px 0 0;
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+}
+@media (max-width: 780px) {
+  .view {
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .view-controls > span {
+    display: none;
+  }
+  .list article {
+    grid-template-columns: 42px 1fr auto;
+  }
+  .context {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    padding: 10px 0 0;
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+  .list article > time,
+  .patient,
+  .row-actions {
+    grid-row: 1;
+  }
+  .list article > time {
+    grid-column: 1;
+  }
+  .patient {
+    grid-column: 2;
+  }
+  .row-actions {
+    grid-column: 3;
+  }
+  .avatar,
+  .when,
+  .row-actions z-badge {
+    display: none;
+  }
+}

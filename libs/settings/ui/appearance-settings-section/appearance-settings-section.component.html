@@ -1,0 +1,54 @@
+<form id="appearance" class="settings-card surface" [formGroup]="form">
+  <div class="section-heading">
+    <p>{{ 'settings.appearance.eyebrow' | t }}</p>
+    <h2>{{ 'settings.appearance.title' | t }}</h2>
+    <span>{{ 'settings.appearance.description' | t }}</span>
+  </div>
+
+  <div
+    class="choice-grid three"
+    role="radiogroup"
+    [attr.aria-label]="'settings.appearance.theme' | t"
+  >
+    <label class="choice-card">
+      <input type="radio" value="dark" formControlName="theme" (change)="setTheme('dark')" />
+      <span class="theme-preview dark-preview" aria-hidden="true"><i></i><i></i><i></i></span>
+      <b>{{ 'settings.appearance.dark' | t }}</b>
+    </label>
+    <label class="choice-card">
+      <input type="radio" value="light" formControlName="theme" (change)="setTheme('light')" />
+      <span class="theme-preview light-preview" aria-hidden="true"><i></i><i></i><i></i></span>
+      <b>{{ 'settings.appearance.light' | t }}</b>
+    </label>
+    <label class="choice-card">
+      <input type="radio" value="system" formControlName="theme" (change)="setTheme('system')" />
+      <span class="theme-preview system-preview" aria-hidden="true"><i></i><i></i><i></i></span>
+      <b>{{ 'settings.appearance.system' | t }}</b>
+    </label>
+  </div>
+
+  <div class="preference-group">
+    <div class="preference-label">
+      <b>{{ 'settings.appearance.zoom' | t }}</b>
+      <span>{{ 'settings.appearance.zoomDescription' | t }}</span>
+    </div>
+    <div
+      class="choice-grid three zoom-choices"
+      role="radiogroup"
+      [attr.aria-label]="'settings.appearance.zoom' | t"
+    >
+      @for (option of zoomOptions; track option.value) {
+        <label class="choice-card zoom-choice">
+          <input
+            type="radio"
+            [value]="option.value"
+            formControlName="interfaceZoom"
+            (change)="setInterfaceZoom(option.value)"
+          />
+          <b>{{ option.labelKey | t }}</b
+          ><span>{{ option.percentage }}</span>
+        </label>
+      }
+    </div>
+  </div>
+</form>

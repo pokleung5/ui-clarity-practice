@@ -1,0 +1,100 @@
+<main class="page">
+  <app-page-header
+    [eyebrow]="'patients.eyebrow' | t"
+    [title]="'patients.directory' | t"
+    [description]="'patients.directoryDescription' | t"
+    ><button z-button (click)="openForm()">{{ 'patients.addPatient' | t }}</button></app-page-header
+  >
+  @if (store.loading()) {
+    <app-loading-state />
+  } @else if (store.error()) {
+    <section class="surface empty">
+      {{ store.error() }}
+      <button z-button zType="outline" (click)="store.load()">{{ 'common.tryAgain' | t }}</button>
+    </section>
+  } @else {
+    <app-data-list-filters
+      [query]="search()"
+      [queryPlaceholder]="'patients.searchPlaceholder' | t"
+      [queryLabel]="'patients.searchLabel' | t"
+      [filters]="filterDefinitions"
+      [values]="filterValues()"
+      [visibleCount]="filtered().length"
+      [totalCount]="store.patients().length"
+      [itemLabel]="'patients.itemLabel' | t"
+      (queryChange)="updateSearch($event)"
+      (filterChange)="applyFilter($event)"
+      (resetRequested)="resetFilters()"
+    />
+    <div class="table surface">
+      <table z-table>
+        <thead z-table-header>
+          <tr z-table-row>
+            <th z-table-head>{{ 'patients.columns.patient' | t }}</th>
+            <th z-table-head class="contact">{{ 'patients.columns.contact' | t }}</th>
+            <th z-table-head class="tags">{{ 'patients.columns.tags' | t }}</th>
+            <th z-table-head>{{ 'patients.columns.status' | t }}</th>
+            <th z-table-head></th>
+          </tr>
+        </thead>
+        <tbody z-table-body>
+          @for (p of paginated(); track p.id) {
+            <tr z-table-row>
+              <td z-table-cell>
+                <a class="person" [routerLink]="['/patients', p.id]"
+                  ><span class="avatar">{{ p.initials }}</span
+                  ><span
+                    ><b>{{ p.name }}</b
+                    ><small
+                      >{{ 'patients.profile.years' | t: { age: p.age } }} · {{ p.pronouns }}</small
+                    ></span
+                  ></a
+                >
+              </td>
+              <td z-table-cell class="contact">
+                <b>{{ p.email }}</b
+                ><small>{{ p.phone }}</small>
+              </td>
+              <td z-table-cell class="tags">
+                @for (tag of p.tags.slice(0, 2); track tag) {
+                  <z-badge zType="secondary">{{ tag }}</z-badge>
+                }
+              </td>
+              <td z-table-cell>
+                <z-badge [zType]="p.status === 'Active' ? 'default' : 'outline'">{{
+                  p.status
+                }}</z-badge>
+              </td>
+              <td z-table-cell>
+                <a z-button zType="ghost" zSize="sm" [routerLink]="['/patients', p.id]">
+                  {{ 'common.edit' | t }}
+                </a>
+              </td>
+            </tr>
+          } @empty {
+            <tr z-table-row>
+              <td z-table-cell colspan="5" class="empty">{{ 'patients.noMatches' | t }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <app-data-list-pagination
+      [page]="currentPage()"
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="pageSizeOptions"
+      [totalItems]="filtered().length"
+      [itemLabel]="'patients.itemLabel' | t"
+      [ariaLabel]="'patients.directory' | t"
+      (pageChange)="currentPage.set($event)"
+      (pageSizeChange)="updatePageSize($event)"
+    />
+  }
+</main>
+@if (panelOpen()) {
+  <app-patient-create-dialog
+    [patient]="editing()"
+    (closed)="closePanel()"
+    (saved)="savePatient($event)"
+  />
+}

@@ -1,0 +1,9 @@
+<section class="calendar surface">
+  <app-date-picker
+    class="calendar-date-picker"
+    [label]="datePickerLabel()"
+    [value]="selectedDate()"
+    (valueChange)="jumpToDate($event)"
+  />
+  <full-calendar [options]="options()" />
+</section>

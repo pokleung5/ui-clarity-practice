@@ -1,0 +1,43 @@
+<section>
+  <header>
+    <h2>{{ title() }}</h2>
+    <span>{{ tasks().length }}</span>
+  </header>
+  <div class="surface task-list">
+    @for (task of tasks(); track task.id) {
+      <article [class.done]="task.completed">
+        <z-checkbox
+          [ngModel]="task.completed"
+          [zAriaLabel]="'tasks.complete' | t: { title: task.title }"
+          (checkChange)="toggleRequested.emit(task.id)"
+        />
+        <div class="task-name">
+          <b>{{ task.title }}</b>
+          @if (showPatient()) {
+            <a [routerLink]="['/patients', task.patientId]">{{ task.patientName }}</a>
+          }
+        </div>
+        <z-badge [zType]="task.priority === 'Important' ? 'destructive' : 'secondary'">{{
+          task.priority
+        }}</z-badge>
+        <time>{{ 'tasks.due' | t: { date: (dueFor(task) | date: 'MMM d') ?? '' } }}</time>
+        <div class="actions">
+          <button z-button zType="ghost" zSize="sm" (click)="editRequested.emit(task)">
+            {{ 'common.edit' | t }}
+          </button>
+          <button
+            z-button
+            zType="ghost"
+            zSize="icon-sm"
+            [attr.aria-label]="'tasks.removeLabel' | t: { title: task.title }"
+            (click)="removeRequested.emit(task.id)"
+          >
+            <ng-icon name="lucideX" />
+          </button>
+        </div>
+      </article>
+    } @empty {
+      <div class="empty">{{ emptyMessage() }}</div>
+    }
+  </div>
+</section>

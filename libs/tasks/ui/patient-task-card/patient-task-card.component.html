@@ -1,0 +1,37 @@
+<z-card>
+  <div class="card-head">
+    <h2>{{ 'tasks.assignedTitle' | t }}</h2>
+    <button z-button zType="ghost" zSize="sm" (click)="assignRequested.emit()">
+      {{ 'patients.profile.assignTask' | t }}
+    </button>
+  </div>
+  <div class="card-content task-list">
+    @for (task of tasks(); track task.id) {
+      <article [class.done]="task.completed">
+        <z-checkbox
+          [ngModel]="task.completed"
+          [zAriaLabel]="'tasks.complete' | t: { title: task.title }"
+          (checkChange)="toggleRequested.emit(task.id)"
+        />
+        <div>
+          <b>{{ task.title }}</b>
+          <time>{{ 'tasks.due' | t: { date: (dueFor(task) | date: 'MMM d, y') ?? '' } }}</time>
+        </div>
+        <z-badge [zType]="task.priority === 'Important' ? 'destructive' : 'secondary'">{{
+          task.priority
+        }}</z-badge>
+        <button
+          z-button
+          zType="ghost"
+          zSize="icon-sm"
+          [attr.aria-label]="'tasks.removeLabel' | t: { title: task.title }"
+          (click)="removeRequested.emit(task.id)"
+        >
+          <ng-icon name="lucideX" />
+        </button>
+      </article>
+    } @empty {
+      <div class="empty">{{ 'tasks.noneAssigned' | t }}</div>
+    }
+  </div>
+</z-card>

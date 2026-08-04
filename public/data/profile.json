@@ -1,0 +1,12 @@
+{
+  "id": "avery-morgan",
+  "name": "Dr. Avery Morgan",
+  "credentials": "PhD, CPsych",
+  "email": "avery@clarity.demo",
+  "phone": "(416) 555-0110",
+  "bio": "I support adults navigating anxiety, burnout, life transitions, and relationship challenges through collaborative, evidence-informed therapy.",
+  "specialties": ["Anxiety", "Burnout", "Relationships", "Sleep"],
+  "sessionLength": 50,
+  "virtualCare": true,
+  "officeLocation": "120 Bloor Street East, Toronto"
+}

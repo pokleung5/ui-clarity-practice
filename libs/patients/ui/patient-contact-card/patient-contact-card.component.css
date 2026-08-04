@@ -1,0 +1,31 @@
+:host,
+z-card {
+  display: block;
+  height: 100%;
+}
+.card-head {
+  padding: 18px 20px 0;
+}
+h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+.card-content {
+  padding: 14px 20px 18px;
+}
+dl {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 11px;
+  margin: 16px 0;
+}
+dt {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+dd {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}

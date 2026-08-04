@@ -1,0 +1,74 @@
+<main class="page">
+  <app-page-header
+    [eyebrow]="'dashboard.eyebrow' | t"
+    [title]="'dashboard.title' | t"
+    [description]="'dashboard.description' | t"
+    ><a z-button zType="outline" routerLink="/appointments">{{
+      'dashboard.openSchedule' | t
+    }}</a></app-page-header
+  >
+  @if (patients.loading() || appointments.loading() || tasks.loading()) {
+    <app-loading-state />
+  } @else {
+    <section class="metrics">
+      <z-card
+        ><span>{{ 'dashboard.activePatients' | t }}</span
+        ><b>{{ patients.activeCount() }}</b
+        ><a routerLink="/patients">{{ 'dashboard.viewDirectory' | t }}</a></z-card
+      ><z-card
+        ><span>{{ 'dashboard.upcomingSessions' | t }}</span
+        ><b>{{ appointments.upcoming().length }}</b
+        ><a routerLink="/appointments">{{ 'dashboard.manageSchedule' | t }}</a></z-card
+      ><z-card
+        ><span>{{ 'dashboard.openTasks' | t }}</span
+        ><b>{{ tasks.open().length }}</b
+        ><a routerLink="/tasks">{{ 'dashboard.reviewTasks' | t }}</a></z-card
+      >
+    </section>
+    <div class="grid">
+      <section class="surface schedule">
+        <header>
+          <div>
+            <p class="eyebrow">{{ 'dashboard.upNext' | t }}</p>
+            <h2>{{ 'dashboard.upcomingAppointments' | t }}</h2>
+          </div>
+          <a routerLink="/appointments">{{ 'dashboard.viewAll' | t }}</a>
+        </header>
+        @for (a of appointments.upcoming().slice(0, 4); track a.id) {
+          <article>
+            <time
+              ><b>{{ a.startsAt | date: 'shortTime' }}</b
+              ><span>{{ a.startsAt | date: 'MMM d' }}</span></time
+            ><span class="avatar">{{ a.patientInitials }}</span>
+            <div>
+              <b>{{ a.patientName }}</b
+              ><small>{{ a.type }} · {{ a.location }}</small>
+            </div>
+            <span>{{ a.status }}</span>
+          </article>
+        }
+      </section>
+      <section class="surface actions">
+        <header>
+          <div>
+            <p class="eyebrow">{{ 'dashboard.followUps' | t }}</p>
+            <h2>{{ 'dashboard.careActions' | t }}</h2>
+          </div>
+          <a routerLink="/tasks">{{ 'dashboard.viewAll' | t }}</a>
+        </header>
+        @for (t of tasks.open().slice(0, 4); track t.id) {
+          <article>
+            <span>○</span>
+            <div>
+              <b>{{ t.title }}</b
+              ><small
+                >{{ t.patientName }} ·
+                {{ 'tasks.due' | t: { date: (t.due | date: 'MMM d') ?? '' } }}</small
+              >
+            </div>
+          </article>
+        }
+      </section>
+    </div>
+  }
+</main>

@@ -1,0 +1,7 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "stubs-feature",
+  "projectType": "library",
+  "sourceRoot": "libs/stubs",
+  "tags": ["scope:stubs", "layer:feature"]
+}

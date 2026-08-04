@@ -1,0 +1,28 @@
+.date-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+label {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+input {
+  width: 164px;
+  color-scheme: light dark;
+}
+
+@media (max-width: 650px) {
+  .date-picker {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  input {
+    width: 100%;
+  }
+}

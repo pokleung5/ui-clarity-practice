@@ -1,0 +1,77 @@
+<app-editor-dialog
+  [eyebrow]="'tasks.dialog.eyebrow' | t"
+  [title]="(task() ? 'tasks.dialog.editTitle' : 'tasks.dialog.addTitle') | t"
+  [description]="'tasks.dialog.description' | t"
+  (closed)="closed.emit()"
+>
+  <div class="editor-body">
+    <label>
+      {{ 'tasks.dialog.task' | t }}
+      <input
+        z-input
+        name="title"
+        [(ngModel)]="title"
+        [placeholder]="'tasks.dialog.placeholder' | t"
+      />
+    </label>
+    <div class="field">
+      {{ 'tasks.dialog.assignTo' | t }}
+      @if (defaultPatientId()) {
+        <input
+          z-input
+          [attr.aria-label]="'tasks.dialog.assignTo' | t"
+          [value]="lockedAssigneeName()"
+          disabled
+        />
+      } @else {
+        <z-select [zAriaLabel]="'tasks.dialog.assignTo' | t" name="patient" [(ngModel)]="patientId">
+          <z-select-item zValue="">{{ 'tasks.dialog.unassigned' | t }}</z-select-item>
+          @for (patient of assignees(); track patient.id) {
+            <z-select-item [zValue]="patient.id">{{ patient.name }}</z-select-item>
+          }
+        </z-select>
+      }
+    </div>
+    <div class="field-row">
+      <label>
+        {{ 'tasks.dialog.dueDate' | t }}
+        <input z-input type="date" name="due" [disabled]="dueAtNextAppointment" [(ngModel)]="due" />
+      </label>
+      <label>
+        {{ 'tasks.dialog.priority' | t }}
+        <z-select [zAriaLabel]="'tasks.dialog.priority' | t" name="priority" [(ngModel)]="priority">
+          <z-select-item zValue="Routine">{{ 'common.routine' | t }}</z-select-item>
+          <z-select-item zValue="Important">{{ 'common.important' | t }}</z-select-item>
+        </z-select>
+      </label>
+    </div>
+    @if (defaultPatientId()) {
+      <div class="next-appointment-field">
+        <z-checkbox
+          name="dueAtNextAppointment"
+          [zDisabled]="!nextAppointmentStartsAt()"
+          [(ngModel)]="dueAtNextAppointment"
+        >
+          @if (nextAppointmentStartsAt(); as startsAt) {
+            {{
+              'tasks.dialog.dueAtNextAppointment' | t: { date: (startsAt | date: 'MMM d, y') ?? '' }
+            }}
+          } @else {
+            {{ 'tasks.dialog.noNextAppointment' | t }}
+          }
+        </z-checkbox>
+      </div>
+    }
+  </div>
+
+  <div editorDialogActions>
+    <button z-button zType="ghost" (click)="closed.emit()">{{ 'common.cancel' | t }}</button>
+    <button
+      z-button
+      [zDisabled]="!title.trim() || (!dueAtNextAppointment && !due)"
+      (click)="save()"
+    >
+      {{ (task() ? 'tasks.dialog.saveChanges' : 'tasks.addTask') | t }}
+    </button>
+  </div>
+</app-editor-dialog>

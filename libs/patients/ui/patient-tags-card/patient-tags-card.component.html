@@ -1,0 +1,22 @@
+<z-card>
+  <div class="card-head">
+    <h2>{{ 'patients.profile.tags' | t }}</h2>
+    <button z-button zType="ghost" zSize="sm" (click)="addRequested.emit()">
+      {{ 'patients.profile.addTag' | t }}
+    </button>
+  </div>
+  <div class="card-content tag-list">
+    @for (tag of tags(); track tag) {
+      <z-badge zType="secondary">
+        {{ tag }}
+        <button
+          class="remove"
+          (click)="removeRequested.emit(tag)"
+          [attr.aria-label]="'patients.profile.removeTag' | t: { tag }"
+        >
+          ×
+        </button>
+      </z-badge>
+    }
+  </div>
+</z-card>

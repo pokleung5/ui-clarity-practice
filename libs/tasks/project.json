@@ -1,0 +1,7 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "tasks-feature",
+  "projectType": "library",
+  "sourceRoot": "libs/tasks",
+  "tags": ["scope:tasks", "layer:feature"]
+}

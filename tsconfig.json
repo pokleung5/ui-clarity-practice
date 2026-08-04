@@ -1,0 +1,49 @@
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "baseUrl": ".",
+    "paths": {
+      "@portal/core": ["libs/core/index.ts"],
+      "@portal/appointments": ["libs/appointments/index.ts"],
+      "@portal/dashboard": ["libs/dashboard/index.ts"],
+      "@portal/patients": ["libs/patients/index.ts"],
+      "@portal/patient-data": ["libs/patient-data/index.ts"],
+      "@portal/profile": ["libs/profile/index.ts"],
+      "@portal/settings": ["libs/settings/index.ts"],
+      "@portal/stubs": ["libs/stubs/index.ts"],
+      "@portal/tasks": ["libs/tasks/index.ts"],
+      "@portal/ui-atoms": ["libs/shared/ui-atoms/index.ts"],
+      "@portal/ui-foundation": ["libs/shared/ui-foundation/index.ts"],
+      "@portal/ui-molecules": ["libs/shared/ui-molecules/index.ts"],
+      "@portal/ui-organisms": ["libs/shared/ui-organisms/index.ts"],
+      "@portal/util": ["libs/shared/util/index.ts"]
+    }
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "typeCheckHostBindings": true,
+    "strictTemplates": true
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<z-card>
+  <div class="card-head">
+    <h2>{{ 'patients.profile.careSummary' | t }}</h2>
+  </div>
+  <div class="card-content">
+    <p>{{ summary() }}</p>
+  </div>
+  <div class="card-actions">
+    <button z-button zType="ghost" zSize="sm" (click)="editRequested.emit()">
+      {{ 'patients.profile.editSummary' | t }}
+    </button>
+  </div>
+</z-card>

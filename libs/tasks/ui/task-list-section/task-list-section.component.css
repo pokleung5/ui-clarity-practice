@@ -1,0 +1,83 @@
+:host {
+  display: block;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  padding: 0 4px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+header span {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.task-list {
+  overflow: hidden;
+}
+
+article {
+  display: grid;
+  grid-template-columns: 28px minmax(180px, 1fr) 80px 90px auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+article:last-child {
+  border-bottom: 0;
+}
+
+.task-name b,
+.task-name a {
+  display: block;
+}
+
+.task-name b {
+  font-size: 13px;
+}
+
+.task-name a {
+  margin-top: 4px;
+  color: var(--primary);
+  font-size: 12px;
+}
+
+time {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.done {
+  opacity: 0.55;
+}
+
+.done b {
+  text-decoration: line-through;
+}
+
+@media (max-width: 650px) {
+  article {
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+  }
+
+  time,
+  z-badge {
+    display: none;
+  }
+}

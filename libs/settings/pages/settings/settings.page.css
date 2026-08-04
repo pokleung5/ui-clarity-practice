@@ -1,0 +1,136 @@
+.settings-layout {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 760px);
+  align-items: start;
+  gap: 20px;
+  padding-bottom: 30vh;
+}
+
+.settings-tabs {
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  position: sticky;
+  top: 20px;
+}
+
+.settings-tabs > p {
+  margin: 5px 8px 9px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.settings-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 11px;
+  border: 0;
+  border-radius: 7px;
+  color: var(--muted-foreground);
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 120ms ease,
+    background 120ms ease;
+}
+
+.settings-tabs button > span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--muted-foreground);
+  opacity: 0.45;
+}
+
+.settings-tabs button:hover {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+.settings-tabs button.active {
+  color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 11%, transparent);
+}
+
+.settings-tabs button.active > span {
+  background: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 16%, transparent);
+  opacity: 1;
+}
+
+.settings-tabs button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+
+.settings-content {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.auto-save {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 6px;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.auto-save span {
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 12%, transparent);
+  font-size: 12px;
+}
+
+.settings-card {
+  padding: 24px;
+}
+
+.empty-settings h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.empty-settings p {
+  margin: 7px 0 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+  .settings-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-tabs {
+    display: flex;
+    position: static;
+    overflow-x: auto;
+  }
+
+  .settings-tabs > p {
+    display: none;
+  }
+
+  .settings-tabs button {
+    width: auto;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,8 @@
+node_modules
+.pnpm-store
+dist
+coverage
+.angular
+.cache
+package-lock.json
+*.min.*

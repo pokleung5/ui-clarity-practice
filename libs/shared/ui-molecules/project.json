@@ -1,0 +1,7 @@
+{
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "name": "shared-ui-molecules",
+  "projectType": "library",
+  "sourceRoot": "libs/shared/ui-molecules",
+  "tags": ["scope:shared", "layer:molecule"]
+}

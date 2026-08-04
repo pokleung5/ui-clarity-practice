@@ -1,0 +1,85 @@
+<div class="shell">
+  <aside [class.open]="menuOpen()">
+    <div class="brand">
+      <a routerLink="/dashboard" (click)="closeMenu()"
+        ><i>{{ 'nav.brandMark' | t }}</i
+        ><b>{{ 'nav.brand' | t }}</b></a
+      ><button
+        z-button
+        zType="ghost"
+        zSize="icon"
+        [attr.aria-label]="'nav.closeMenu' | t"
+        (click)="closeMenu()"
+      >
+        ×
+      </button>
+    </div>
+    <div class="practice">
+      <span>{{ 'nav.clinicianInitials' | t }}</span>
+      <div>
+        <b>{{ 'nav.clinician' | t }}</b
+        ><small>{{ 'nav.privatePractice' | t }}</small>
+      </div>
+      <em>{{ 'nav.plan' | t }}</em>
+    </div>
+    <p>{{ 'nav.workspace' | t }}</p>
+    <nav>
+      <a routerLink="/dashboard" routerLinkActive="active" (click)="closeMenu()"
+        ><span>⌂</span>{{ 'nav.dashboard' | t }}</a
+      ><a routerLink="/patients" routerLinkActive="active" (click)="closeMenu()"
+        ><span>◎</span>{{ 'nav.patients' | t }}</a
+      ><a routerLink="/appointments" routerLinkActive="active" (click)="closeMenu()"
+        ><span>□</span>{{ 'nav.appointments' | t }}</a
+      ><a routerLink="/calendar" routerLinkActive="active" (click)="closeMenu()"
+        ><span>▦</span>{{ 'nav.calendar' | t }}</a
+      ><a routerLink="/tasks" routerLinkActive="active" (click)="closeMenu()"
+        ><span>✓</span>{{ 'nav.tasks' | t }}</a
+      >
+    </nav>
+    <p>{{ 'nav.practice' | t }}</p>
+    <nav>
+      <a routerLink="/messages" routerLinkActive="active" (click)="closeMenu()"
+        ><span>◇</span>{{ 'nav.messages' | t }}</a
+      ><a routerLink="/resources" routerLinkActive="active" (click)="closeMenu()"
+        ><span>▤</span>{{ 'nav.resources' | t }}</a
+      ><a routerLink="/reports" routerLinkActive="active" (click)="closeMenu()"
+        ><span>↗</span>{{ 'nav.reports' | t }}</a
+      >
+      @if (settingsEnabled) {
+        <a routerLink="/settings" routerLinkActive="active" (click)="closeMenu()"
+          ><span>⚙</span>{{ 'nav.settings' | t }}</a
+        >
+      }
+    </nav>
+    <div class="bottom">
+      <z-separator /><a routerLink="/profile" routerLinkActive="active" (click)="closeMenu()"
+        ><span>{{ 'nav.clinicianInitials' | t }}</span>
+        <div>
+          <b>{{ 'nav.clinician' | t }}</b
+          ><small>{{ 'nav.viewProfile' | t }}</small>
+        </div>
+        <b class="chevron">›</b></a
+      >
+    </div>
+  </aside>
+  @if (menuOpen()) {
+    <button class="scrim" [attr.aria-label]="'nav.closeMenu' | t" (click)="closeMenu()"></button>
+  }
+  <div class="content">
+    <div class="mobile">
+      <button
+        z-button
+        zType="ghost"
+        zSize="icon"
+        [attr.aria-label]="'nav.openMenu' | t"
+        (click)="menuOpen.set(true)"
+      >
+        ☰</button
+      ><a routerLink="/dashboard"
+        ><i>{{ 'nav.brandMark' | t }}</i
+        ><b>{{ 'nav.brand' | t }}</b></a
+      ><span>{{ 'nav.clinicianInitials' | t }}</span>
+    </div>
+    <router-outlet />
+  </div>
+</div>

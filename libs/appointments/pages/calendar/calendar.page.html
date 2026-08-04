@@ -1,0 +1,36 @@
+<main class="page">
+  <app-page-header
+    [eyebrow]="'calendar.pageEyebrow' | t"
+    [title]="'calendar.pageTitle' | t"
+    [description]="'calendar.pageDescription' | t"
+  >
+    <button z-button (click)="open()">{{ 'appointments.new' | t }}</button>
+  </app-page-header>
+
+  @if (store.loading() || patients.loading()) {
+    <app-loading-state />
+  } @else {
+    <app-appointment-calendar
+      [appointments]="store.appointments()"
+      [startTime]="calendarPreferences.hours().startTime"
+      [endTime]="calendarPreferences.hours().endTime"
+      (appointmentSelected)="selectAppointment($event)"
+      (appointmentChanged)="store.update($event.appointment.id, $event.patch)"
+    />
+  }
+</main>
+@if (detailsAppointment(); as appointment) {
+  <app-appointment-details-dialog
+    [appointment]="appointment"
+    [editable]="canModify(appointment)"
+    (closed)="closeDetails()"
+    (modifyRequested)="modifyFromDetails()"
+  />
+}
+@if (editorOpen()) {
+  <app-appointment-editor-dialog
+    [appointment]="editing()"
+    (closed)="closeEditor()"
+    (saved)="saveAppointment($event)"
+  />
+}

@@ -1,0 +1,120 @@
+[
+  {
+    "id": "olivia-martin",
+    "name": "Olivia Martin",
+    "initials": "OM",
+    "email": "olivia.martin@example.com",
+    "phone": "(416) 555-0142",
+    "age": 31,
+    "pronouns": "she/her",
+    "status": "Active",
+    "tags": ["Anxiety", "Sleep"],
+    "lastSession": "July 29, 2026",
+    "nextAppointmentId": "appointment-2",
+    "careSummary": "Olivia is working on reducing nighttime activation and building a consistent wind-down routine. Current sessions focus on practical sleep supports and noticing perfectionistic thinking without judgment.",
+    "notes": [
+      {
+        "id": "note-1",
+        "createdAt": "2026-07-29T14:30:00.000Z",
+        "body": "Reviewed the evening routine and identified late work messages as the strongest trigger. Olivia will move email off her phone after 9 PM."
+      },
+      {
+        "id": "note-2",
+        "createdAt": "2026-07-15T14:30:00.000Z",
+        "body": "Introduced a brief grounding practice and discussed realistic expectations for sleep consistency."
+      }
+    ]
+  },
+  {
+    "id": "james-wilson",
+    "name": "James Wilson",
+    "initials": "JW",
+    "email": "james.wilson@example.com",
+    "phone": "(647) 555-0198",
+    "age": 42,
+    "pronouns": "he/him",
+    "status": "Active",
+    "tags": ["Work stress", "Boundaries"],
+    "lastSession": "July 31, 2026",
+    "nextAppointmentId": "appointment-1",
+    "careSummary": "James is practicing clearer workplace boundaries while maintaining confidence in a new leadership role.",
+    "notes": [
+      {
+        "id": "note-3",
+        "createdAt": "2026-07-31T13:00:00.000Z",
+        "body": "Rehearsed a boundary-setting conversation for the upcoming project review."
+      }
+    ]
+  },
+  {
+    "id": "maya-chen",
+    "name": "Maya Chen",
+    "initials": "MC",
+    "email": "maya.chen@example.com",
+    "phone": "(416) 555-0107",
+    "age": 28,
+    "pronouns": "she/her",
+    "status": "Active",
+    "tags": ["Burnout", "Anxiety"],
+    "lastSession": "July 25, 2026",
+    "nextAppointmentId": "appointment-3",
+    "careSummary": "Maya is rebuilding capacity after burnout through pacing, rest, and more selective social commitments.",
+    "notes": [
+      {
+        "id": "note-4",
+        "createdAt": "2026-07-25T17:00:00.000Z",
+        "body": "Reported more energy after protecting two unscheduled evenings each week."
+      }
+    ]
+  },
+  {
+    "id": "ethan-rodriguez",
+    "name": "Ethan Rodriguez",
+    "initials": "ER",
+    "email": "ethan.rodriguez@example.com",
+    "phone": "(905) 555-0164",
+    "age": 35,
+    "pronouns": "he/him",
+    "status": "On hold",
+    "tags": ["Grief"],
+    "lastSession": "July 2, 2026",
+    "careSummary": "Ethan requested a brief pause in sessions and agreed to reconnect in early September.",
+    "notes": []
+  },
+  {
+    "id": "sofia-patel",
+    "name": "Sofia Patel",
+    "initials": "SP",
+    "email": "sofia.patel@example.com",
+    "phone": "(416) 555-0181",
+    "age": 24,
+    "pronouns": "she/they",
+    "status": "Active",
+    "tags": ["Relationships"],
+    "lastSession": "July 28, 2026",
+    "nextAppointmentId": "appointment-4",
+    "careSummary": "Sofia is practicing naming needs directly and tolerating uncertainty in close relationships.",
+    "notes": [
+      {
+        "id": "note-5",
+        "createdAt": "2026-07-28T19:30:00.000Z",
+        "body": "Practiced a concise script for a difficult conversation with a family member."
+      }
+    ]
+  },
+  {
+    "id": "noah-thompson",
+    "name": "Noah Thompson",
+    "initials": "NT",
+    "email": "noah.thompson@example.com",
+    "phone": "(647) 555-0126",
+    "age": 29,
+    "pronouns": "they/them",
+    "status": "Active",
+    "tags": ["Panic attacks", "Work transition"],
+    "lastSession": "No sessions yet",
+    "nextAppointmentId": "appointment-6",
+    "careSummary": "Noah is seeking support for recent panic attacks that began during a major transition at work.",
+    "notes": []
+  }
+]

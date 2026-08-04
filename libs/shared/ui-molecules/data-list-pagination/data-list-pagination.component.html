@@ -1,0 +1,30 @@
+<nav class="pagination surface" [attr.aria-label]="ariaLabel()">
+  <p>
+    {{
+      'list.showingRange'
+        | t: { first: firstItem(), last: lastItem(), total: totalItems(), label: itemLabel() }
+    }}
+  </p>
+
+  @if (totalPages() > 1) {
+    <z-pagination
+      [zAriaLabel]="ariaLabel()"
+      [zTotal]="totalPages()"
+      [zPageIndex]="page()"
+      (zPageIndexChange)="pageChange.emit($event)"
+    />
+  }
+
+  <label>
+    <span>{{ 'list.perPage' | t }}</span>
+    <z-select
+      [zAriaLabel]="'list.perPage' | t"
+      [ngModel]="pageSize().toString()"
+      (ngModelChange)="changePageSize($event)"
+    >
+      @for (option of pageSizeOptions(); track option) {
+        <z-select-item [zValue]="option.toString()">{{ option }}</z-select-item>
+      }
+    </z-select>
+  </label>
+</nav>

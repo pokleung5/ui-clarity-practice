@@ -1,0 +1,16 @@
+<main class="page">
+  @if (store.loading()) {
+    <app-loading-state />
+  } @else if (patient(); as patient) {
+    <app-page-header
+      [eyebrow]="'patients.editor.profileEyebrow' | t"
+      [title]="'patients.editor.editTitle' | t"
+      [description]="'patients.editor.editDescription' | t"
+    />
+    <section class="form-surface surface">
+      <app-patient-editor-form [patient]="patient" (canceled)="cancel()" (saved)="save($event)" />
+    </section>
+  } @else {
+    <section class="surface empty">{{ 'patients.profile.notFound' | t }}</section>
+  }
+</main>

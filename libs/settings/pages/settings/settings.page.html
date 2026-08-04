@@ -1,0 +1,39 @@
+<main class="page">
+  <app-page-header
+    [eyebrow]="'settings.eyebrow' | t"
+    [title]="'settings.title' | t"
+    [description]="'settings.description' | t"
+  />
+
+  <div class="settings-layout">
+    <nav class="settings-tabs surface" [attr.aria-label]="'settings.sections' | t">
+      <p>{{ 'settings.sections' | t }}</p>
+      @for (section of sections(); track section.id) {
+        <button
+          type="button"
+          [class.active]="selectedSection() === section.id"
+          [attr.aria-current]="selectedSection() === section.id ? 'page' : null"
+          (click)="selectSection(section.id)"
+        >
+          <span aria-hidden="true"></span>
+          {{ section.labelKey | t }}
+        </button>
+      }
+    </nav>
+
+    <div class="settings-content">
+      <p class="auto-save" role="status">
+        <span aria-hidden="true">✓</span>{{ 'settings.autoSave' | t }}
+      </p>
+      @for (section of sections(); track section.id) {
+        <ng-template [ngComponentOutlet]="section.component"></ng-template>
+      }
+      @if (!sections().length) {
+        <section class="settings-card surface empty-settings">
+          <h2>{{ 'settings.empty.title' | t }}</h2>
+          <p>{{ 'settings.empty.description' | t }}</p>
+        </section>
+      }
+    </div>
+  </div>
+</main>

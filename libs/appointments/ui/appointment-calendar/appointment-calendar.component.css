@@ -1,0 +1,160 @@
+.calendar {
+  padding: 16px;
+  overflow: hidden;
+}
+
+.calendar-date-picker {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+
+:host ::ng-deep .fc {
+  --fc-border-color: var(--border);
+  --fc-page-bg-color: var(--card);
+  --fc-neutral-bg-color: var(--surface-soft);
+  --fc-list-event-hover-bg-color: var(--muted);
+  --fc-monarch-primary: var(--primary);
+  --fc-monarch-primary-foreground: var(--primary-foreground);
+  --fc-monarch-primary-over: color-mix(in oklab, var(--primary) 88%, white);
+  --fc-monarch-primary-down: color-mix(in oklab, var(--primary) 78%, black);
+  --fc-monarch-secondary: var(--secondary);
+  --fc-monarch-secondary-foreground: var(--secondary-foreground);
+  --fc-monarch-secondary-over: var(--accent);
+  --fc-monarch-secondary-down: var(--muted);
+  --fc-monarch-tertiary: var(--accent);
+  --fc-monarch-tertiary-foreground: var(--accent-foreground);
+  --fc-monarch-tertiary-over: var(--muted);
+  --fc-monarch-tertiary-down: var(--secondary);
+  --fc-monarch-selected: var(--primary);
+  --fc-monarch-selected-foreground: var(--primary-foreground);
+  --fc-monarch-selected-over: color-mix(in oklab, var(--primary) 88%, white);
+  --fc-monarch-selected-down: color-mix(in oklab, var(--primary) 78%, black);
+  --fc-monarch-outline: var(--ring);
+  --fc-monarch-background: var(--card);
+  --fc-monarch-popover: var(--popover);
+  --fc-monarch-popover-foreground: var(--popover-foreground);
+  --fc-monarch-foreground: var(--foreground);
+  --fc-monarch-faint-foreground: var(--muted-foreground);
+  --fc-monarch-muted-foreground: var(--muted-foreground);
+  --fc-monarch-border: var(--border);
+  --fc-monarch-strong-border: var(--input);
+  --fc-monarch-highlight: color-mix(in oklab, var(--primary) 12%, transparent);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+:host ::ng-deep .fc .fc-toolbar-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+:host ::ng-deep .fc .fc-col-header-cell-cushion,
+:host ::ng-deep .fc .fc-daygrid-day-number {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+:host ::ng-deep .fc a[data-navlink]:hover,
+:host ::ng-deep .fc a[data-navlink]:focus-visible {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:host ::ng-deep .fc .fc-daygrid-day-frame {
+  cursor: pointer;
+}
+
+:host ::ng-deep .fc .fc-col-header-cell-cushion {
+  padding: 9px 4px;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+:host ::ng-deep .fc .fc-daygrid-day.fc-day-today {
+  background: color-mix(in oklab, var(--primary) 9%, transparent);
+}
+
+:host ::ng-deep .fc .fc-daygrid-day-frame {
+  min-height: 112px;
+}
+
+:host ::ng-deep .fc .patient-session {
+  border-color: color-mix(in oklab, var(--primary) 35%, var(--border));
+  border-radius: 6px;
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--primary) 13%, var(--card));
+  cursor: pointer;
+}
+
+:host ::ng-deep .fc .fc-event-dragging,
+:host ::ng-deep .fc .fc-event-resizing {
+  box-shadow: 0 10px 30px rgb(0 0 0 / 35%);
+  opacity: 0.85;
+}
+
+:host ::ng-deep .fc .fc-timegrid-event .fc-event-main {
+  padding: 4px 6px;
+}
+
+:host ::ng-deep .fc .patient-session.status-pending {
+  border-color: oklch(0.65 0.12 80 / 45%);
+  background: oklch(0.65 0.12 80 / 13%);
+}
+
+:host ::ng-deep .fc .patient-session.status-completed,
+:host ::ng-deep .fc .patient-session.status-cancelled {
+  opacity: 0.55;
+}
+
+:host ::ng-deep .fc .fc-event-main {
+  padding: 3px 5px;
+}
+
+:host ::ng-deep .fc .fc-event-time,
+:host ::ng-deep .fc .fc-event-title {
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .calendar {
+    padding: 10px;
+  }
+
+  .calendar-date-picker {
+    display: block;
+  }
+
+  :host ::ng-deep .fc .fc-toolbar {
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  :host ::ng-deep .fc .fc-toolbar-chunk:first-child {
+    flex: 1 0 100%;
+  }
+
+  :host ::ng-deep .fc .fc-toolbar-title {
+    font-size: 15px;
+  }
+
+  :host ::ng-deep .fc .fc-daygrid-day-frame {
+    min-height: 72px;
+  }
+
+  :host ::ng-deep .fc .fc-event-time {
+    display: none;
+  }
+
+  :host ::ng-deep .fc .fc-event-title {
+    overflow: hidden;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

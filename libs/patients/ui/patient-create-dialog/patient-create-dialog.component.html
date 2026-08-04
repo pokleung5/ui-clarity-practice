@@ -1,0 +1,12 @@
+<app-editor-dialog
+  [eyebrow]="'patients.editor.newEyebrow' | t"
+  [title]="'patients.editor.addTitle' | t"
+  [description]="'patients.editor.addDescription' | t"
+  (closed)="closed.emit()"
+>
+  <app-patient-editor-form
+    [patient]="patient()"
+    (canceled)="closed.emit()"
+    (saved)="saved.emit($event)"
+  />
+</app-editor-dialog>

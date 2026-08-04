@@ -1,0 +1,18 @@
+<z-card>
+  <div class="card-head">
+    <h2>{{ 'patients.profile.notes' | t }}</h2>
+    <button z-button zSize="sm" (click)="addRequested.emit()">
+      {{ 'patients.profile.addNote' | t }}
+    </button>
+  </div>
+  <div class="card-content">
+    @for (note of notes(); track note.id) {
+      <article>
+        <time>{{ note.createdAt | date: 'mediumDate' }}</time>
+        <p>{{ note.body }}</p>
+      </article>
+    } @empty {
+      <div class="empty">{{ 'patients.profile.noNotes' | t }}</div>
+    }
+  </div>
+</z-card>
