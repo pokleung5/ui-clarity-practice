@@ -45,7 +45,15 @@
       "namePlaceholder": "Patient name",
       "age": "Age",
       "pronouns": "Pronouns",
-      "pronounsPlaceholder": "e.g. they/them",
+      "pronounsPlaceholder": "Select pronouns",
+      "pronounOptions": {
+        "sheHer": "she/her",
+        "heHim": "he/him",
+        "theyThem": "they/them",
+        "sheThey": "she/they",
+        "heThey": "he/they",
+        "preferNotToSay": "Prefer not to say"
+      },
       "contact": "Contact details",
       "email": "Email",
       "emailPlaceholder": "patient@example.com",

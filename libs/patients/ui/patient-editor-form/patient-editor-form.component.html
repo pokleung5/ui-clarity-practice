@@ -8,11 +8,28 @@
     <div class="field-row">
       <label>
         {{ 'patients.editor.age' | t }}
-        <input z-input type="number" name="age" [(ngModel)]="draft.age" />
+        <input
+          z-input
+          type="number"
+          name="age"
+          min="0"
+          [max]="maxPatientAge"
+          required
+          [(ngModel)]="draft.age"
+        />
       </label>
       <label>
         {{ 'patients.editor.pronouns' | t }}
-        <input z-input name="pronouns" [(ngModel)]="draft.pronouns" />
+        <z-select
+          [zAriaLabel]="'patients.editor.pronouns' | t"
+          [zPlaceholder]="'patients.editor.pronounsPlaceholder' | t"
+          name="pronouns"
+          [(ngModel)]="draft.pronouns"
+        >
+          @for (option of pronounOptions; track option.value) {
+            <z-select-item [zValue]="option.value">{{ option.labelKey | t }}</z-select-item>
+          }
+        </z-select>
       </label>
     </div>
   </section>
@@ -24,7 +41,17 @@
     </label>
     <label>
       {{ 'patients.editor.phone' | t }}
-      <input z-input name="phone" [(ngModel)]="draft.phone" />
+      <input
+        z-input
+        name="phone"
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel"
+        maxlength="14"
+        [placeholder]="'patients.editor.phonePlaceholder' | t"
+        [ngModel]="draft.phone"
+        (ngModelChange)="updatePhone($event)"
+      />
     </label>
   </section>
   <section>
@@ -41,7 +68,7 @@
 </div>
 <div class="actions">
   <button z-button zType="ghost" (click)="canceled.emit()">{{ 'common.cancel' | t }}</button>
-  <button z-button [zDisabled]="!draft.name.trim() || !draft.email.trim()" (click)="save()">
+  <button z-button [zDisabled]="!canSave()" (click)="save()">
     {{ (patient() ? 'patients.editor.saveChanges' : 'patients.addPatient') | t }}
   </button>
 </div>

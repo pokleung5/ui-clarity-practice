@@ -14,6 +14,8 @@ export type PatientEditorDraft = Pick<
   'name' | 'email' | 'phone' | 'age' | 'pronouns' | 'status'
 >;
 
+const MAX_PATIENT_AGE = 120;
+
 @Component({
   selector: 'app-patient-editor-form',
   imports: [
@@ -29,6 +31,17 @@ export type PatientEditorDraft = Pick<
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PatientEditorFormComponent {
+  readonly maxPatientAge = MAX_PATIENT_AGE;
+
+  readonly pronounOptions = [
+    { value: 'she/her', labelKey: 'patients.editor.pronounOptions.sheHer' },
+    { value: 'he/him', labelKey: 'patients.editor.pronounOptions.heHim' },
+    { value: 'they/them', labelKey: 'patients.editor.pronounOptions.theyThem' },
+    { value: 'she/they', labelKey: 'patients.editor.pronounOptions.sheThey' },
+    { value: 'he/they', labelKey: 'patients.editor.pronounOptions.heThey' },
+    { value: 'prefer not to say', labelKey: 'patients.editor.pronounOptions.preferNotToSay' },
+  ] as const;
+
   readonly patient = input<Patient | null>(null);
 
   readonly canceled = output<void>();
@@ -54,7 +67,28 @@ export class PatientEditorFormComponent {
   }
 
   save(): void {
-    if (this.draft.name.trim() && this.draft.email.trim()) this.saved.emit(this.draft);
+    if (this.canSave()) this.saved.emit(this.draft);
+  }
+
+  canSave(): boolean {
+    return (
+      Boolean(this.draft.name.trim()) &&
+      Boolean(this.draft.email.trim()) &&
+      Number.isInteger(this.draft.age) &&
+      this.draft.age >= 0 &&
+      this.draft.age <= MAX_PATIENT_AGE
+    );
+  }
+
+  updatePhone(value: string): void {
+    const digits = value.replace(/\D/g, '').slice(0, 10);
+    if (digits.length <= 3) {
+      this.draft.phone = digits;
+    } else if (digits.length <= 6) {
+      this.draft.phone = `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+    } else {
+      this.draft.phone = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+    }
   }
 
   private emptyDraft(): PatientEditorDraft {
